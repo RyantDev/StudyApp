@@ -3,5 +3,14 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
+  },
+  "explorer.compactFolders": false,
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, eslint.config.js",
+    "tsconfig.json": "expo-env.d.ts",
+    "*.tsx": "${capture}.ios.tsx, ${capture}.android.tsx, ${capture}.web.tsx",
+    "*.ts": "${capture}.ios.ts, ${capture}.android.ts, ${capture}.web.ts"
   }
 }

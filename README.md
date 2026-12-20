@@ -23,7 +23,39 @@ In the output, you'll find options to open the app in a
 - [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
 - [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+
+## Pruebas
+
+```bash
+npm run check   # tipos, lint y pruebas; solo muestra los errores
+npm run e2e     # recorridos en el navegador
+```
+
+En Windows, los recorridos usan Microsoft Edge. En otros sistemas, instala antes el navegador con `npx playwright install chromium`. GitHub ejecuta ambas en cada pull request.
+
+## Estructura del proyecto
+
+```
+StudyApp/
+├── assets/          Imágenes e íconos de la app
+├── scripts/         Utilidades de desarrollo
+├── src/
+│   ├── app/         Pantallas y navegación (Expo Router)
+│   │   └── (tabs)/  Inicio, Tareas, Calendario, Materias, Progreso
+│   ├── components/  Componentes reutilizables
+│   ├── constants/   Colores y fuentes
+│   ├── context/     Estado compartido (tareas y materias)
+│   ├── hooks/       Hooks reutilizables
+│   ├── lib/         Funciones de fechas y estadísticas
+│   ├── mock/        Datos de prueba
+│   ├── services/    Acceso a datos (API o datos de prueba)
+│   └── types/       Tipos de TypeScript
+├── app.json         Configuración de Expo
+└── package.json     Dependencias y comandos
+```
+
+Las importaciones usan `@/` para `src/` y `@/assets/` para `assets/`.
 
 ## Get a fresh project
 
