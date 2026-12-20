@@ -25,6 +25,15 @@ In the output, you'll find options to open the app in a
 
 You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
+## Pruebas
+
+```bash
+npm run check   # tipos, lint y pruebas; solo muestra los errores
+npm run e2e     # recorridos en el navegador
+```
+
+En Windows, los recorridos usan Microsoft Edge. En otros sistemas, instala antes el navegador con `npx playwright install chromium`. GitHub ejecuta ambas en cada pull request.
+
 ## Estructura del proyecto
 
 ```

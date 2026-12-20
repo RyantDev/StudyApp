@@ -6,9 +6,10 @@ Responde en español y de forma breve. Los textos de la app y los comentarios de
 
 ## Comandos
 
-- `npm run typecheck`, `npm run lint`, `npm test`: son independientes; ejecútalos en paralelo tras cambiar código.
+- `npm run check`: tipos, lint y pruebas a la vez; solo muestra los errores. Úsalo tras cambiar código, en lugar de los tres por separado.
+- `npm run e2e`: recorridos en el navegador (Playwright, 1 min). Úsalo al cambiar pantallas o guardado, antes que repetirlos a mano con capturas.
 - Una sola prueba: `npm test -- -t "nombre"`
-- Web para verificar: servidor `studyapp-web` de `.claude/launch.json` (puerto 8082).
+- Web para ver el diseño: servidor `studyapp-web` de `.claude/launch.json` (puerto 8082).
 - No ejecutes `npm run reset-project`: es de la plantilla y aparta o borra código.
 
 ## Cómo fluyen los datos
@@ -16,6 +17,7 @@ Responde en español y de forma breve. Los textos de la app y los comentarios de
 pantalla → `useStudy()` (`src/context/StudyContext.tsx`) → función pura de `src/lib/studyData.ts` → guardado automático en `src/services/storage.ts`
 
 - Para una acción nueva: función pura en `studyData.ts` + entrada en `createActions` + prueba en `src/lib/__tests__/lib.test.ts`.
+- Pruebas: cálculos en `src/lib/__tests__/`, comportamiento del teléfono (avisos, diálogos, tema) en `src/__tests__/` y recorridos en `e2e/`.
 - Las pantallas no usan AsyncStorage directamente.
 - Al cambiar la forma de `StudyData` o de `src/types/home.ts`, actualiza también `src/lib/repair.ts`, que valida lo guardado y las copias importadas. Los datos de versiones anteriores deben seguir abriendo.
 - Si falla la lectura, no se escribe nada: no rompas esa protección, evita perder datos.
@@ -39,6 +41,6 @@ pantalla → `useStudy()` (`src/context/StudyContext.tsx`) → función pura de 
 
 ## No pierdas tiempo leyendo
 
-- `package-lock.json`, `dist/`, `node_modules/`.
+- `package-lock.json`, `dist/`, `web-build/`, `node_modules/`.
 - Restos de plantilla o sin uso: `explore.tsx`, `modal.tsx`, `hello-wave.tsx`, `homeService.ts`, `tasksService.ts`, `homeData.ts`.
 - `docs/AUDITORIA.md`: problemas e ideas pendientes; léelo solo si la tarea lo pide. Parte ya está resuelta, así que compruébalo en el código.
